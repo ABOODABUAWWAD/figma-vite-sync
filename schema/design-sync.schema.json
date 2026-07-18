@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ABOODABUAWWAD/figma-vite-sync/schema/design-sync.schema.json",
+  "title": "design-sync.json artifact (schema 1.0.0)",
+  "description": "Versioned sync artifact produced by the repo-side CLIs and consumed by the Weavlon Sync Figma plugin (ADR-003).",
+  "type": "object",
+  "required": ["schema_version", "source", "content_hash", "tokens", "layout"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Semver of this schema. Consumers accept major version 1 only."
+    },
+    "source": {
+      "type": "object",
+      "required": ["repo", "commit", "generated_at"],
+      "additionalProperties": false,
+      "properties": {
+        "repo": { "type": "string", "minLength": 1, "description": "Repository identifier, e.g. \"owner/name\"." },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$", "description": "Full git commit SHA the artifact was generated from." },
+        "generated_at": { "type": "string", "format": "date-time", "description": "ISO-8601 generation timestamp." }
+      }
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Lowercase hex sha256 over the canonical JSON of this artifact with content_hash removed (sorted keys, no whitespace, UTF-8)."
+    },
+    "tokens": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/token" }
+    },
+    "layout": { "$ref": "#/$defs/layoutNode" }
+  },
+  "$defs": {
+    "token": {
+      "oneOf": [
+        { "$ref": "#/$defs/colorToken" },
+        { "$ref": "#/$defs/spacingToken" },
+        { "$ref": "#/$defs/typographyToken" }
+      ]
+    },
+    "colorToken": {
+      "type": "object",
+      "required": ["name", "type", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "type": { "const": "color" },
+        "value": { "type": "string", "minLength": 1, "description": "CSS color string, e.g. \"#0f62fe\"." }
+      }
+    },
+    "spacingToken": {
+      "type": "object",
+      "required": ["name", "type", "value", "unit"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "type": { "const": "spacing" },
+        "value": { "type": "number", "description": "Spacing in CSS px." },
+        "unit": { "type": "string", "minLength": 1, "description": "Original source unit, e.g. \"px\" or \"rem\"." }
+      }
+    },
+    "typographyToken": {
+      "type": "object",
+      "required": ["name", "type", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "type": { "const": "typography" },
+        "value": {
+          "type": "object",
+          "required": ["font_family", "font_size", "font_weight", "line_height"],
+          "additionalProperties": false,
+          "properties": {
+            "font_family": { "type": "string", "minLength": 1 },
+            "font_size": { "type": "number" },
+            "font_weight": { "type": "number" },
+            "line_height": { "type": "number" }
+          }
+        }
+      }
+    },
+    "layoutNode": {
+      "type": "object",
+      "required": ["id", "name", "type", "size", "position", "children"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "description": "Stable id, unique within the artifact; stored in Figma pluginData." },
+        "name": { "type": "string", "minLength": 1 },
+        "type": { "enum": ["frame", "component", "text"] },
+        "size": {
+          "type": "object",
+          "required": ["w", "h"],
+          "additionalProperties": false,
+          "properties": { "w": { "type": "number" }, "h": { "type": "number" } }
+        },
+        "position": {
+          "type": "object",
+          "required": ["x", "y"],
+          "additionalProperties": false,
+          "properties": { "x": { "type": "number" }, "y": { "type": "number" } },
+          "description": "Position in CSS px relative to the parent node."
+        },
+        "children": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/layoutNode" }
+        }
+      }
+    }
+  }
+}
