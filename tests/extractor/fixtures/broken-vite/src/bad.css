@@ -1,0 +1,4 @@
+/* Fixture with an unparseable spacing value: calc() cannot be statically resolved. */
+:root {
+  --spacing-bad: calc(1rem + 2px);
+}
