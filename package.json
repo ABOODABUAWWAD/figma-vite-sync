@@ -1,0 +1,20 @@
+{
+  "name": "@weavlon/design-sync-schema",
+  "version": "1.0.0",
+  "description": "Versioned design-sync.json schema + shared validation library for the Figma-Vite Design Sync pipeline (ADR-003).",
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  }
+}
