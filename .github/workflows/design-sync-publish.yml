@@ -58,11 +58,11 @@ jobs:
             echo "Published: https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/design-sync/design-sync.json"
           fi
 
-      # Optional reachability check: runs only when the FIGMA_TOKEN secret is
-      # configured. Token goes to the script via env only (masked by Actions),
-      # never on a command line, never echoed.
+      # Optional reachability check: the script itself exits 0 with a skip
+      # message when FIGMA_TOKEN is absent (the secrets context cannot be used
+      # in a step-level `if`). Token goes to the script via env only (masked by
+      # Actions), never on a command line, never echoed.
       - name: Verify Figma file reachability (optional)
-        if: ${{ secrets.FIGMA_TOKEN != '' }}
         env:
           FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
           FIGMA_FILE_KEY: ${{ vars.FIGMA_FILE_KEY }}
