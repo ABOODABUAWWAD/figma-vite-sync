@@ -1,0 +1,220 @@
+{
+  "schema_version": "1.0.0",
+  "source": {
+    "repo": "ABOODABUAWWAD/figma-vite-sync",
+    "commit": "7f21565479157c143b42c9a5904e8866db059909",
+    "generated_at": "2026-07-19T18:09:27.965Z"
+  },
+  "tokens": [
+    {
+      "name": "color.accent",
+      "type": "color",
+      "value": "#ff5f00"
+    },
+    {
+      "name": "color.brand",
+      "type": "color",
+      "value": "#161616"
+    },
+    {
+      "name": "color.brand.primary",
+      "type": "color",
+      "value": "#1062fe"
+    },
+    {
+      "name": "color.surface.raised",
+      "type": "color",
+      "value": "rgba(0, 0, 0, 0.5)"
+    },
+    {
+      "name": "color.white",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "name": "spacing.4",
+      "type": "spacing",
+      "value": 16,
+      "unit": "px"
+    },
+    {
+      "name": "spacing.lg",
+      "type": "spacing",
+      "value": 32,
+      "unit": "rem"
+    },
+    {
+      "name": "spacing.md",
+      "type": "spacing",
+      "value": 16,
+      "unit": "rem"
+    },
+    {
+      "name": "spacing.xs",
+      "type": "spacing",
+      "value": 4,
+      "unit": "rem"
+    },
+    {
+      "name": "typography.base",
+      "type": "typography",
+      "value": {
+        "font_family": "Inter",
+        "font_size": 16,
+        "font_weight": 400,
+        "line_height": 24
+      }
+    },
+    {
+      "name": "typography.body",
+      "type": "typography",
+      "value": {
+        "font_family": "IBM Plex Sans",
+        "font_size": 16,
+        "font_weight": 400,
+        "line_height": 24
+      }
+    },
+    {
+      "name": "typography.lg",
+      "type": "typography",
+      "value": {
+        "font_family": "Inter",
+        "font_size": 20,
+        "font_weight": 400,
+        "line_height": 35
+      }
+    }
+  ],
+  "layout": {
+    "id": "n_79892e93cf6c6f08",
+    "name": "App",
+    "type": "frame",
+    "size": {
+      "w": 1440,
+      "h": 900
+    },
+    "position": {
+      "x": 0,
+      "y": 0
+    },
+    "children": [
+      {
+        "id": "n_117775d970ce5bb1",
+        "name": "Header",
+        "type": "frame",
+        "size": {
+          "w": 1440,
+          "h": 64
+        },
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "children": [
+          {
+            "id": "n_6e291b8e30894413",
+            "name": "Logo",
+            "type": "text",
+            "size": {
+              "w": 120,
+              "h": 32
+            },
+            "position": {
+              "x": 24,
+              "y": 16
+            },
+            "children": []
+          },
+          {
+            "id": "n_278806e6ad2c0c0a",
+            "name": "Nav",
+            "type": "frame",
+            "size": {
+              "w": 320,
+              "h": 32
+            },
+            "position": {
+              "x": 1096,
+              "y": 16
+            },
+            "children": [
+              {
+                "id": "n_5e8a4b3daf15fd31",
+                "name": "Home",
+                "type": "text",
+                "size": {
+                  "w": 64,
+                  "h": 24
+                },
+                "position": {
+                  "x": 0,
+                  "y": 4
+                },
+                "children": []
+              },
+              {
+                "id": "n_6396fad108acfc7f",
+                "name": "Docs",
+                "type": "text",
+                "size": {
+                  "w": 64,
+                  "h": 24
+                },
+                "position": {
+                  "x": 80,
+                  "y": 4
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "n_bb3b2cedce91109b",
+        "name": "Hero Card",
+        "type": "component",
+        "size": {
+          "w": 960,
+          "h": 420
+        },
+        "position": {
+          "x": 240,
+          "y": 128
+        },
+        "children": [
+          {
+            "id": "n_9c82df5b8deb4871",
+            "name": "Title",
+            "type": "text",
+            "size": {
+              "w": 640,
+              "h": 48
+            },
+            "position": {
+              "x": 40,
+              "y": 40
+            },
+            "children": []
+          },
+          {
+            "id": "n_524506a7a5302789",
+            "name": "Subtitle",
+            "type": "text",
+            "size": {
+              "w": 640,
+              "h": 28
+            },
+            "position": {
+              "x": 40,
+              "y": 104
+            },
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "content_hash": "93148c2909c44226d46f819505d694d03b61014d20b474711303adab3bbbcd49"
+}
