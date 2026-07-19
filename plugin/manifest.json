@@ -1,0 +1,16 @@
+{
+  "name": "Weavlon Sync",
+  "id": "weavlon-sync-wvl40",
+  "api": "1.0.0",
+  "main": "dist/main.js",
+  "ui": "dist/ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": [
+      "https://raw.githubusercontent.com",
+      "https://*.github.io"
+    ],
+    "reasoning": "Fetches the design-sync.json artifact from the configured artifact host. Edit allowedDomains to match your artifact URL's domain (see plugin/README.md)."
+  }
+}
