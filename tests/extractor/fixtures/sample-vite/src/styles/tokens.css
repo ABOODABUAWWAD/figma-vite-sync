@@ -1,0 +1,13 @@
+/* Sample Vite repo fixture — CSS custom properties (WVL-38 extractor tests). */
+:root {
+  /* Overrides the Tailwind value for the same token name. */
+  --color-brand-primary: #1062fe;
+  --color-surface-raised: rgba(0, 0, 0, 0.5);
+  --spacing-lg: 2rem;
+  --typography-body-font-family: "IBM Plex Sans";
+  --typography-body-font-size: 1rem;
+  --typography-body-font-weight: 400;
+  --typography-body-line-height: 24px;
+  /* Not a token prefix: ignored by the extractor. */
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.1);
+}

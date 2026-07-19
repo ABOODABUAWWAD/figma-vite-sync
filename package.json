@@ -9,11 +9,17 @@
   },
   "scripts": {
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "map:layout": "tsx src/mapper/cli.ts"
+  },
+  "bin": {
+    "design-sync-layout-mapper": "./src/mapper/cli.ts"
   },
   "license": "UNLICENSED",
   "private": true,
   "devDependencies": {
+    "@types/node": "^26.1.1",
+    "tsx": "^4.23.1",
     "typescript": "^5.5.0",
     "vitest": "^2.0.0"
   }

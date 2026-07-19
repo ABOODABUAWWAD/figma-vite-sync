@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "root": {
+    "name": "App",
+    "type": "frame",
+    "component": { "file": "src/App.tsx", "export": "App" },
+    "size": { "w": 1440, "h": 900 },
+    "children": [
+      {
+        "name": "Header",
+        "key": "header",
+        "type": "frame",
+        "size": { "w": 1440, "h": 64 },
+        "position": { "x": 0, "y": 0 },
+        "children": [
+          {
+            "name": "Logo",
+            "type": "text",
+            "size": { "w": 120, "h": 32 },
+            "position": { "x": 24, "y": 16 }
+          },
+          {
+            "name": "Nav",
+            "type": "frame",
+            "size": { "w": 320, "h": 32 },
+            "position": { "x": 1096, "y": 16 },
+            "children": [
+              { "name": "Home", "type": "text", "size": { "w": 64, "h": 24 }, "position": { "x": 0, "y": 4 } },
+              { "name": "Docs", "type": "text", "size": { "w": 64, "h": 24 }, "position": { "x": 80, "y": 4 } }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Hero Card",
+        "type": "component",
+        "component": { "file": "src/components/HeroCard.tsx", "export": "HeroCard" },
+        "size": { "w": 960, "h": 420 },
+        "position": { "x": 240, "y": 128 },
+        "children": [
+          { "name": "Title", "type": "text", "size": { "w": 640, "h": 48 }, "position": { "x": 40, "y": 40 } },
+          { "name": "Subtitle", "type": "text", "size": { "w": 640, "h": 28 }, "position": { "x": 40, "y": 104 } }
+        ]
+      }
+    ]
+  }
+}

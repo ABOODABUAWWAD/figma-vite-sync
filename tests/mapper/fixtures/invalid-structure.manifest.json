@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "root": {
+    "name": "",
+    "size": { "w": "wide", "h": 900 },
+    "children": [
+      { "name": "A", "key": "dup", "size": { "w": 1, "h": 1 } },
+      { "name": "B", "key": "dup", "size": { "w": 1, "h": 1 } }
+    ]
+  }
+}
