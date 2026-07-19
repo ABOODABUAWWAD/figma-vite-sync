@@ -10,10 +10,12 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "map:layout": "tsx src/mapper/cli.ts"
+    "map:layout": "tsx src/mapper/cli.ts",
+    "extract": "node bin/design-sync-extract.mjs"
   },
   "bin": {
-    "design-sync-layout-mapper": "./src/mapper/cli.ts"
+    "design-sync-layout-mapper": "./src/mapper/cli.ts",
+    "design-sync-extract": "./bin/design-sync-extract.mjs"
   },
   "license": "UNLICENSED",
   "private": true,
