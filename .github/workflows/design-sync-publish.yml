@@ -1,0 +1,69 @@
+# design-sync publish (WVL-41, ADR-003).
+# On every push to main: extract tokens + map layout, validate with the shared
+# lib, and commit design-sync/design-sync.json back to main so the Figma plugin
+# can fetch it over raw.githubusercontent.com. All logic lives in
+# scripts/ci-publish.mjs (locally testable); this YAML stays minimal.
+# Nothing is committed unless the publish script exits 0.
+name: design-sync-publish
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "design-sync/**" # the publish commit itself must not re-trigger
+
+permissions:
+  contents: write
+
+concurrency:
+  group: design-sync-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Compose extractor + mapper, validate with the shared lib, write the
+      # artifact only on success. GITHUB_REPOSITORY / GITHUB_SHA feed
+      # source.repo / source.commit automatically. A consuming Vite repo
+      # changes --root/--manifest here (see docs/ci-publish.md); this repo
+      # doubles as the reference using its own fixtures.
+      - name: Build and validate design-sync artifact
+        run: >
+          node scripts/ci-publish.mjs
+          --root tests/extractor/fixtures/sample-vite
+          --manifest tests/mapper/fixtures/sample-app.manifest.json
+          --out design-sync/design-sync.json
+
+      # Only reached when the step above exited 0 (validation passed).
+      - name: Commit and publish artifact
+        run: |
+          git config user.name "weavlon-ci"
+          git config user.email "ci@weavlon.invalid"
+          git add design-sync/design-sync.json
+          if git diff --cached --quiet; then
+            echo "design-sync.json unchanged — nothing to publish."
+          else
+            git commit -m "chore(design-sync): publish artifact for ${GITHUB_SHA} [skip ci]"
+            git push origin HEAD:main
+            echo "Published: https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/design-sync/design-sync.json"
+          fi
+
+      # Optional reachability check: runs only when the FIGMA_TOKEN secret is
+      # configured. Token goes to the script via env only (masked by Actions),
+      # never on a command line, never echoed.
+      - name: Verify Figma file reachability (optional)
+        if: ${{ secrets.FIGMA_TOKEN != '' }}
+        env:
+          FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
+          FIGMA_FILE_KEY: ${{ vars.FIGMA_FILE_KEY }}
+        run: node scripts/ci-verify-figma.mjs
